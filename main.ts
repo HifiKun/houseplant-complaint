@@ -14,8 +14,8 @@ if ([...LINE].length > 140) {
 if (LINE.split(/\s+/).length > 20) {
   throw new Error(`line is ${LINE.split(/\s+/).length} words, over the 20 limit`);
 }
-if (LINE.includes("\n") || LINE.trim().length === 0) {
-  throw new Error("line must be a single non-empty line");
+if (LINE.includes("\n") || LINE.includes("\t") || LINE.trim().length === 0) {
+  throw new Error("line must be a single non-empty line with no tabs");
 }
 if (LINE !== LINE.trim()) {
   throw new Error("line must not start or end with whitespace");
